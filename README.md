@@ -6,6 +6,10 @@ Written in Python with Tkinter and nothing outside the standard library. The ton
 
 ![The Beep Helper window with the interval, volume and tone settings](docs/images/main-window.png)
 
+## Download for Windows
+
+Download `beep_helper.exe` from [GitHub Releases](../../releases/latest) and run it. You don't need to install Python.
+
 ## What it does
 
 - Set the interval from 0.5 to 86400 seconds, including fractional values.
@@ -15,12 +19,12 @@ Written in Python with Tkinter and nothing outside the standard library. The ton
   - Rising Chime: two overlapping tones ascending from 440 Hz to about 554 Hz.
   - Double Ping: two short 784 Hz tones separated by a brief pause.
 - Start and stop the notifier from the desktop interface.
-- Changing the interval while running stops the notifier. Start it again to use the new interval.
+- Changing the interval while running stops the notifier. Start it again to use the new interval. A new tone or volume applies from the next beep.
 
 ## Requirements
 
 - Windows.
-- Python 3 with Tkinter available.
+- Python 3 with Tkinter available, to run it from source.
 
 The application uses Python's standard library and the Windows `winsound` module. No third-party package is required to run it from source.
 
