@@ -1,4 +1,5 @@
 import array
+import ctypes
 import math
 import os
 import sys
@@ -89,7 +90,8 @@ class BeepHelperApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Beep Helper")
-        self.root.geometry("380x520")
+        scale = self.root.winfo_fpixels("1i") / 96
+        self.root.minsize(round(380 * scale), 1)
         self.root.resizable(False, False)
         self.root.configure(bg=BG_COLOR)
         self.root.iconbitmap(_resource_path(os.path.join("assets", "beep_helper.ico")))
@@ -361,6 +363,8 @@ class BeepHelperApp:
 
 
 if __name__ == "__main__":
+    # Must run before the window exists, or Windows stretches it on scaled screens.
+    ctypes.windll.shcore.SetProcessDpiAwareness(1)
     root = tk.Tk()
     app = BeepHelperApp(root)
     root.mainloop()
