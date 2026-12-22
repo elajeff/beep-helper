@@ -2,8 +2,9 @@ import os
 import tempfile
 import unittest
 import wave
+from unittest import mock
 
-from beep_helper import write_tone
+from beep_helper import BeepHelperApp, write_tone
 
 
 class WriteToneTest(unittest.TestCase):
@@ -32,6 +33,21 @@ class WriteToneTest(unittest.TestCase):
         write_tone(self.path, 1, 100)
         loud = max(map(abs, self.read_samples()))
         self.assertLess(quiet, loud)
+
+
+class ScheduleBeepTest(unittest.TestCase):
+    def next_delay(self, now):
+        """Milliseconds to the next beep, for a 1 second beep due at 100 and handled at now."""
+        app = mock.Mock(is_running=True)
+        with mock.patch("time.monotonic", return_value=now):
+            BeepHelperApp.schedule_beep(app, 1, 100)
+        return app.root.after.call_args.args[0]
+
+    def test_a_late_beep_does_not_delay_the_next_one(self):
+        self.assertEqual(self.next_delay(now=100.25), 750)
+
+    def test_missed_beeps_are_skipped(self):
+        self.assertEqual(self.next_delay(now=500), 1000)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ import math
 import os
 import sys
 import tempfile
+import time
 import tkinter as tk
 import wave
 import winsound
@@ -287,7 +288,7 @@ class BeepHelperApp:
             self.temp_wav_path, winsound.SND_FILENAME | winsound.SND_ASYNC
         )
 
-    def schedule_beep(self, interval_seconds):
+    def schedule_beep(self, interval_seconds, due):
         self.timer_id = None
         if not self.is_running:
             return
@@ -298,9 +299,14 @@ class BeepHelperApp:
             self.status_label.config(text="Status: Playback failed", fg=ACCENT_RED)
             messagebox.showerror("Playback failed", str(exc))
             return
+        now = time.monotonic()
+        due += interval_seconds
+        if due <= now:
+            # After sleep or a long stall, skip the missed beeps.
+            due = now + interval_seconds
         self.timer_id = self.root.after(
-            max(1, round(interval_seconds * 1000)),
-            lambda: self.schedule_beep(interval_seconds),
+            max(1, round((due - now) * 1000)),
+            lambda: self.schedule_beep(interval_seconds, due),
         )
 
     def stop_beeper(self):
@@ -338,7 +344,7 @@ class BeepHelperApp:
                 text=f"Status: Active ({interval}s interval)", fg=ACCENT_GREEN
             )
 
-            self.schedule_beep(interval)
+            self.schedule_beep(interval, time.monotonic())
         else:
             self.stop_beeper()
             self.status_label.config(text="Status: Idle", fg=TEXT_SECONDARY)
