@@ -50,5 +50,18 @@ class ScheduleBeepTest(unittest.TestCase):
         self.assertEqual(self.next_delay(now=500), 1000)
 
 
+class IntervalInputTest(unittest.TestCase):
+    def start(self, text):
+        app = mock.Mock(is_running=False)
+        app.interval_var.get.return_value = text
+        with mock.patch("beep_helper.messagebox.showerror"):
+            BeepHelperApp.toggle_beeper(app)
+        return app
+
+    def test_decimal_comma_is_accepted(self):
+        app = self.start("2,5")
+        app.schedule_beep.assert_called_once_with(2.5, mock.ANY)
+
+
 if __name__ == "__main__":
     unittest.main()

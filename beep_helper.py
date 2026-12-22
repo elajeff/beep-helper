@@ -179,6 +179,7 @@ class BeepHelperApp:
             width=8,
         )
         self.interval_entry.pack(side="left")
+        self.interval_entry.bind("<Return>", lambda event: self.toggle_beeper())
 
         unit_label = tk.Label(
             interval_frame,
@@ -324,7 +325,7 @@ class BeepHelperApp:
     def toggle_beeper(self):
         if not self.is_running:
             try:
-                interval = float(self.interval_var.get())
+                interval = float(self.interval_var.get().replace(",", "."))
                 if not math.isfinite(interval) or not 0.01 <= interval <= 86400:
                     raise ValueError
             except ValueError:
@@ -340,8 +341,9 @@ class BeepHelperApp:
                 bg=ACCENT_RED,
                 activebackground=ACCENT_RED_HOVER,
             )
+            shown = str(interval).removesuffix(".0")
             self.status_label.config(
-                text=f"Status: Active ({interval}s interval)", fg=ACCENT_GREEN
+                text=f"Status: Active ({shown}s interval)", fg=ACCENT_GREEN
             )
 
             self.schedule_beep(interval, time.monotonic())
