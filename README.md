@@ -1,6 +1,6 @@
 # Beep Helper
 
-A small Windows app that plays a tone at a set interval, from every 10 milliseconds to once a day.
+A small Windows app that plays a tone at a set interval, from twice a second to once a day.
 
 Written in Python with Tkinter and nothing outside the standard library. The tones aren't sound files: each one is generated in code as a short WAV with a smooth fade in and out, so they don't click.
 
@@ -8,7 +8,7 @@ Written in Python with Tkinter and nothing outside the standard library. The ton
 
 ## What it does
 
-- Set the interval from 0.01 to 86400 seconds, including fractional values.
+- Set the interval from 0.5 to 86400 seconds, including fractional values.
 - Adjust the generated tone volume from 1% to 100%.
 - Choose from three tone profiles:
   - Soft Bell: a quieter, decaying 659 Hz tone with a subtle octave harmonic.
