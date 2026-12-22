@@ -326,12 +326,12 @@ class BeepHelperApp:
         if not self.is_running:
             try:
                 interval = float(self.interval_var.get().replace(",", "."))
-                if not math.isfinite(interval) or not 0.01 <= interval <= 86400:
+                if not math.isfinite(interval) or not 0.5 <= interval <= 86400:
                     raise ValueError
             except ValueError:
                 messagebox.showerror(
                     "Invalid Interval",
-                    "Enter an interval from 0.01 to 86400 seconds.",
+                    "Enter an interval from 0.5 to 86400 seconds.",
                 )
                 return
 

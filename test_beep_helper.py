@@ -62,6 +62,10 @@ class IntervalInputTest(unittest.TestCase):
         app = self.start("2,5")
         app.schedule_beep.assert_called_once_with(2.5, mock.ANY)
 
+    def test_shortest_interval_is_half_a_second(self):
+        self.start("0.5").schedule_beep.assert_called_once()
+        self.start("0.49").schedule_beep.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
